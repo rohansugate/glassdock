@@ -102,6 +102,11 @@ Settings, caches and logs use the `GlassDock` name:
 - `%LOCALAPPDATA%\GlassDock`
 - `%USERPROFILE%\Pictures\GlassDock`
 
+## Credits
+
+GlassDock uses the help of open-source projects and public data services.
+See [`CREDITS.md`](CREDITS.md) for the full list.
+
 ## License
 
 MIT License. See [`app/LICENSE`](app/LICENSE).
