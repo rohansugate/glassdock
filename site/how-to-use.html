@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Use GlassDock — Setup, Tips, and Fixes</title>
+  <meta name="description" content="How to download, start, and use GlassDock on Windows. Learn the dock menu, widgets, notch pages, music, shelf, quick tools, and how to fix common problems." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.png" alt="GlassDock icon" width="32" height="32" />
+        <span>GlassDock</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#dock">Dock</a>
+        <a href="index.html#notch">Notch</a>
+        <a href="index.html#widgets">Widgets</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a class="active" href="how-to-use.html">How to Use</a>
+        <a href="privacy.html">Privacy</a>
+        <a class="nav-cta" href="index.html#download">Download</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <p class="eyebrow">How to Use</p>
+    <h1>Set up GlassDock in a few minutes.</h1>
+    <p class="lead">
+      You do not need a terminal, Git, or any coding tools. Download one file, double-click it,
+      and the dock and notch appear. This page shows the first steps and where every feature lives.
+    </p>
+  </div>
+
+  <div class="page-body">
+    <aside class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#download">Download and start</a></li>
+        <li><a href="#first-run">First steps</a></li>
+        <li><a href="#dock">Use the dock</a></li>
+        <li><a href="#widgets">Use the widgets</a></li>
+        <li><a href="#notch">Use the notch</a></li>
+        <li><a href="#tray">Use the tray island</a></li>
+        <li><a href="#tools">Quick tools and overlays</a></li>
+        <li><a href="#settings">Settings and data</a></li>
+        <li><a href="#fixes">Fix common problems</a></li>
+        <li><a href="#remove">Quit or remove</a></li>
+      </ol>
+    </aside>
+
+    <div class="doc">
+      <section id="download">
+        <h2>1. Download and start</h2>
+        <ol>
+          <li>Open the <a href="https://github.com/rohansugate/glassdock/releases" target="_blank" rel="noopener">Releases page</a>.</li>
+          <li>Find the newest release at the top (for now: <strong>GlassDock v0.3.0</strong>).</li>
+          <li>Under <strong>Assets</strong>, click <code>GlassDock-v0.3.0.exe</code>. If your browser asks, click <strong>Save</strong>. The file goes to your Downloads folder.</li>
+          <li>Open <strong>File Explorer</strong>, go to Downloads, and double-click the file.</li>
+        </ol>
+        <div class="callout warn">
+          <p><strong>Windows may show a blue box that says "Windows protected your PC".</strong> This happens with new apps from small developers. Click <strong>More info</strong>, then click <strong>Run anyway</strong>. Only download the file from the Releases page.</p>
+        </div>
+        <p>There is no installer. The dock appears at the bottom of your screen, and the notch appears at the top. GlassDock needs Windows 10 or 11.</p>
+      </section>
+
+      <section id="first-run">
+        <h2>2. First steps</h2>
+        <ul>
+          <li><strong>Open an app:</strong> click its icon in the dock. On first run, GlassDock copies the apps pinned to your Windows taskbar.</li>
+          <li><strong>Add an app:</strong> drag a shortcut from the desktop, Start menu, or taskbar onto the dock.</li>
+          <li><strong>Move an icon:</strong> drag it to a new spot in the dock.</li>
+          <li><strong>Remove an icon:</strong> right-click it and click <strong>Unpin from Dock</strong>.</li>
+          <li><strong>Change the dock:</strong> right-click an empty spot on the dock to open the dock menu.</li>
+          <li><strong>Change the notch:</strong> right-click the notch at the top of the screen.</li>
+        </ul>
+      </section>
+
+      <section id="dock">
+        <h2>3. Use the dock</h2>
+        <p>Right-click an empty spot on the dock to open the menu. From here you can change these:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Menu item</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td>Dock Style</td><td>Pick one of 8 looks: Black, Liquid Glass, Midnight Glass, Porcelain White, iOS Glass, Ember, Ocean, or No Background.</td></tr>
+              <tr><td>Dock Position</td><td>Move the dock to the Bottom, Left, or Right edge.</td></tr>
+              <tr><td>Profile</td><td>Apply a one-click setup: Standard, Creator, Gaming HUD, Developer &amp; Focus, or Minimal Zen.</td></tr>
+              <tr><td>Widgets Left / Widgets Right</td><td>Turn widgets on for the left or right strip of the dock.</td></tr>
+              <tr><td>Hide Windows Taskbar</td><td>Hide the Windows taskbar while the dock shows. Turn it off to get the taskbar back.</td></tr>
+              <tr><td>Hover Magnification</td><td>Make icons grow under the cursor.</td></tr>
+              <tr><td>Smart Auto-Hide</td><td>Hide the dock when it is not in use, and show it when you move to the edge.</td></tr>
+              <tr><td>Only Apps Pill</td><td>Collapse the dock into one floating Apps button. Click it to open Start.</td></tr>
+              <tr><td>Re-import Taskbar Pins</td><td>Copy the current Windows taskbar pins to the dock again.</td></tr>
+              <tr><td>Hide Dock / Quit</td><td>Hide the dock, or close GlassDock.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Open windows:</strong> hover over an app icon with open windows. A small card shows the windows. Switch to a window or close it from the card.</p>
+        <p><strong>Running dots:</strong> a dot under an icon means the app is open. Icons bounce when you launch them.</p>
+      </section>
+
+      <section id="widgets">
+        <h2>4. Use the widgets</h2>
+        <p>GlassDock has 12 dock widgets: Clock, Battery, Storage, Network, Net Speed, Performance, Volume, Input Language, Weather, Week Strip, World Time, and Focus Timer.</p>
+        <ul>
+          <li><strong>Turn them on:</strong> right-click the dock, open <strong>Widgets Left</strong> or <strong>Widgets Right</strong>, and pick a widget.</li>
+          <li><strong>See more:</strong> hover over a widget for a tooltip.</li>
+          <li><strong>Open the card:</strong> click the widget to open a small info card. Click it again to close the card.</li>
+        </ul>
+        <p>The widgets update every second, so net speed and CPU load stay current.</p>
+      </section>
+
+      <section id="notch">
+        <h2>5. Use the notch</h2>
+        <p>The notch sits at the top of the screen. Move the cursor to it to open it. Use the arrows or tabs inside to move between pages.</p>
+        <ul>
+          <li><strong>Music:</strong> control any app that appears in the Windows volume flyout. Play, pause, skip, and drag the bar to seek.</li>
+          <li><strong>Lyrics:</strong> open the lyrics view to see synced lyrics that scroll with the song. Lyrics come from <a href="https://lrclib.net" target="_blank" rel="noopener">LRCLIB</a>. Romanization helps for Japanese, Korean, and other languages.</li>
+          <li><strong>Weather:</strong> pin a city, or use the Windows location. GlassDock shows current conditions and the week.</li>
+          <li><strong>Shelf:</strong> drag files, images, or text onto the notch. They wait there until you drag them out to a folder or app.</li>
+          <li><strong>Calendar:</strong> see today, the date, and your events. You can add an iCal link from a calendar service in the calendar settings.</li>
+          <li><strong>To-Do:</strong> add tasks and tick them off. The list stays on your PC.</li>
+          <li><strong>Timer:</strong> start a Pomodoro focus timer or a stopwatch.</li>
+          <li><strong>Tools:</strong> take a screen snip, pick a color from the screen, or mute the mic.</li>
+          <li><strong>Assistant:</strong> ask a question if you added a Groq API key. This feature is off until you add your own key.</li>
+        </ul>
+        <h3>Notch settings</h3>
+        <p>Right-click the notch to open its menu. Here you can turn on <strong>Run on Startup</strong>, show or hide the dock, and click <strong>Exit GlassDock</strong>.</p>
+        <h3>Live alert cards</h3>
+        <p>The notch shows small cards when you change volume or brightness, plug in a charger, connect headphones, turn on Caps Lock, or get an app banner. Dots also show when an app is using your mic or camera.</p>
+      </section>
+
+      <section id="tray">
+        <h2>6. Use the tray island</h2>
+        <p>A small glass island sits at the bottom right of the screen. It shows hidden tray icons, network, volume, battery, the clock, and notifications. You can switch the clock between 12-hour and 24-hour time in the dock menu.</p>
+      </section>
+
+      <section id="tools">
+        <h2>7. Quick tools and on-screen cards</h2>
+        <ul>
+          <li><strong>Screen snip:</strong> capture part of the screen. GlassDock saves the image to <code>Pictures\GlassDock</code> and shows a small card.</li>
+          <li><strong>Color picker:</strong> pick a color from any pixel on the screen. GlassDock shows the color code, and you can copy it.</li>
+          <li><strong>Mic mute:</strong> mute or unmute your microphone from the notch.</li>
+          <li><strong>Volume and brightness cards:</strong> a card pops up when you change volume or brightness.</li>
+          <li><strong>Battery ring:</strong> shows the charge level when you plug in or unplug the charger.</li>
+        </ul>
+      </section>
+
+      <section id="settings">
+        <h2>8. Settings and data folders</h2>
+        <p>GlassDock saves your settings on your PC. It uses the <code>GlassDock</code> name for its folders:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Folder</th><th>What is in it</th></tr></thead>
+            <tbody>
+              <tr><td><code>%APPDATA%\GlassDock</code></td><td>Settings, saved lists, the optional AI key file, and the crash log.</td></tr>
+              <tr><td><code>%LOCALAPPDATA%\GlassDock</code></td><td>Caches and update files.</td></tr>
+              <tr><td><code>Pictures\GlassDock</code></td><td>Your saved screenshots.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>To open these folders, press <span class="kbd">Windows key</span> + <span class="kbd">R</span>, type <code>%appdata%</code>, and press <span class="kbd">Enter</span>. Do the same with <code>%localappdata%</code> for the second folder.</p>
+        <p>See the <a href="privacy.html">Privacy page</a> for what GlassDock stores and which online services it contacts.</p>
+      </section>
+
+      <section id="fixes">
+        <h2>9. Fix common problems</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>My taskbar icons are missing from the dock</td><td>Right-click the dock and click <strong>Re-import Taskbar Pins</strong>.</td></tr>
+              <tr><td>My Windows taskbar is gone</td><td>Right-click the dock and turn off <strong>Hide Windows Taskbar</strong>, or click <strong>Exit GlassDock</strong>.</td></tr>
+              <tr><td>The dock is in the wrong place</td><td>Right-click the dock, open <strong>Dock Position</strong>, and pick Bottom, Left, or Right.</td></tr>
+              <tr><td>The dock is hidden</td><td>Right-click the notch, open <strong>Dock</strong>, and turn on <strong>Show Dock</strong>.</td></tr>
+              <tr><td>Lyrics do not show</td><td>Some songs are not in the LRCLIB database. Try another track.</td></tr>
+              <tr><td>The AI assistant asks for a key</td><td>Add your own Groq API key. The assistant does not work without one.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="remove">
+        <h2>10. Quit or remove GlassDock</h2>
+        <ul>
+          <li><strong>To quit:</strong> right-click the notch at the top of the screen, then click <strong>Exit GlassDock</strong>.</li>
+          <li><strong>To remove:</strong> delete <code>GlassDock-v0.3.0.exe</code>. Nothing else is installed.</li>
+          <li><strong>To delete your saved settings:</strong> open <code>%APPDATA%</code> and delete the <code>GlassDock</code> folder. Do the same in <code>%LOCALAPPDATA%</code>. Your saved screenshots are in <code>Pictures\GlassDock</code>.</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/rohansugate/glassdock/releases" target="_blank" rel="noopener">Download for Windows</a>
+          <a class="btn btn-ghost" href="index.html#features">See all features</a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="brand">
+        <img src="assets/icon.png" alt="" width="24" height="24" />
+        <span>GlassDock</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="how-to-use.html">How to use</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/rohansugate/glassdock/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/rohansugate/glassdock" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p>
+        A Mac-style dock and dynamic notch for Windows. Built with Rust.
+        MIT License.
+      </p>
+      <p class="muted">Not affiliated with Apple or Microsoft.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

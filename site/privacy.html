@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy — GlassDock</title>
+  <meta name="description" content="How GlassDock handles your data. Settings stay on your PC. No account, no telemetry. See which online services GlassDock contacts and why." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.png" alt="GlassDock icon" width="32" height="32" />
+        <span>GlassDock</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#dock">Dock</a>
+        <a href="index.html#notch">Notch</a>
+        <a href="index.html#widgets">Widgets</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="how-to-use.html">How to Use</a>
+        <a class="active" href="privacy.html">Privacy</a>
+        <a class="nav-cta" href="index.html#download">Download</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <p class="eyebrow">Privacy</p>
+    <h1>Your data stays on your PC.</h1>
+    <p class="lead">
+      GlassDock has no account, no cloud sync, no ads, and no telemetry. Most features work fully
+      offline. A few features contact online services to get the data they show you. This page
+      lists them all.
+    </p>
+  </div>
+
+  <div class="page-body">
+    <aside class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#summary">Short version</a></li>
+        <li><a href="#stored">What stays on your PC</a></li>
+        <li><a href="#online">When GlassDock goes online</a></li>
+        <li><a href="#permissions">Windows access it uses</a></li>
+        <li><a href="#website">This website</a></li>
+        <li><a href="#your-choice">Your choices</a></li>
+        <li><a href="#contact">Questions</a></li>
+      </ol>
+    </aside>
+
+    <div class="doc">
+      <section id="summary">
+        <h2>Short version</h2>
+        <ul>
+          <li><strong>No account.</strong> You do not sign up or log in.</li>
+          <li><strong>No telemetry.</strong> GlassDock does not send usage data, analytics, or crash reports to the project.</li>
+          <li><strong>No ads and no tracking.</strong> There are no ad networks or trackers.</li>
+          <li><strong>Local by default.</strong> Settings, tasks, the shelf, and screenshots stay on your own PC.</li>
+          <li><strong>Online only on demand.</strong> Weather, lyrics, updates, and the optional AI assistant need the internet. Each one is listed below.</li>
+          <li><strong>Open source.</strong> You can read the code at <a href="https://github.com/rohansugate/glassdock" target="_blank" rel="noopener">github.com/rohansugate/glassdock</a>.</li>
+        </ul>
+      </section>
+
+      <section id="stored">
+        <h2>What stays on your PC</h2>
+        <p>GlassDock saves data in three folders on your computer:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Folder</th><th>What it holds</th></tr></thead>
+            <tbody>
+              <tr><td><code>%APPDATA%\GlassDock</code></td><td>Dock settings, the to-do list, the shelf, calendar settings, weather cache, your optional Groq API key, and a local crash log.</td></tr>
+              <tr><td><code>%LOCALAPPDATA%\GlassDock</code></td><td>Caches and downloaded update files.</td></tr>
+              <tr><td><code>Pictures\GlassDock</code></td><td>Screenshots that you take with the snip or screenshot tool.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>If you turn on <strong>Run on Startup</strong>, GlassDock adds one entry to the current user's startup list in the Windows registry (<code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>). You can turn this off at any time from the notch menu.</p>
+        <p>The project does not receive any of this data.</p>
+      </section>
+
+      <section id="online">
+        <h2>When GlassDock goes online</h2>
+        <p>These features send a request over the internet. If you do not use a feature, it does not send a request.</p>
+        <div class="table-wrap">
+          <table class="three-col">
+            <thead><tr><th>Feature</th><th>Service</th><th>What is sent</th></tr></thead>
+            <tbody>
+              <tr><td>Weather</td><td>Open-Meteo</td><td>Your city name (for lookup) or rounded location, to get the forecast.</td></tr>
+              <tr><td>Weather location</td><td>Windows location, or ip-api.com and ipwho.is</td><td>If you allow location, Windows gives the position. If not, GlassDock asks a service for a rough location from your IP address, then converts it to a city name with BigDataCloud. Coordinates are rounded to about 1 km before caching or sending.</td></tr>
+              <tr><td>Synced lyrics</td><td>LRCLIB (lrclib.net)</td><td>The song title and artist name of the track that is playing.</td></tr>
+              <tr><td>Show artwork</td><td>TVMaze and Wikipedia</td><td>The title of the show or movie that is playing, to find cover art.</td></tr>
+              <tr><td>AI assistant (optional)</td><td>Groq (api.groq.com)</td><td>Your prompt and recent chat text, using your own API key. This feature is off until you add a key.</td></tr>
+              <tr><td>Calendar (optional)</td><td>The calendar link you add</td><td>A request to the iCal address you paste in, for example your Google Calendar secret link.</td></tr>
+              <tr><td>Update check</td><td>GitHub</td><td>A request for the latest release. An update downloads from GitHub only if you accept it.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <p>Each service has its own privacy policy. GlassDock only sends what the table above lists. It does not add a name, email, or device ID.</p>
+        </div>
+        <p><strong>Your AI key:</strong> if you add a Groq key, it is stored in <code>%APPDATA%\GlassDock\groq_key.txt</code> on your PC. It is sent only to Groq, as part of your own request. GlassDock does not send it anywhere else.</p>
+      </section>
+
+      <section id="permissions">
+        <h2>Windows access it uses</h2>
+        <p>GlassDock reads some system data to draw its widgets and tools. It does not send this data to the project:</p>
+        <ul>
+          <li><strong>Apps and windows:</strong> icon and title info for pinned apps and the window switcher.</li>
+          <li><strong>System stats:</strong> battery, storage, network speed, volume, CPU and memory load, and keyboard layout.</li>
+          <li><strong>Media:</strong> the current track's title, artist, and playback position, from Windows media controls.</li>
+          <li><strong>Clipboard:</strong> to keep files, images, and text that you drop on the shelf.</li>
+          <li><strong>Notifications:</strong> to show the app banners you see in the notch.</li>
+          <li><strong>Mic and camera status:</strong> to show the privacy dots. GlassDock does not record from them.</li>
+        </ul>
+      </section>
+
+      <section id="website">
+        <h2>This website</h2>
+        <p>These pages are plain static files. They do not use cookies, analytics, ads, or third-party scripts. The only outside links are to GitHub and LRCLIB, and they open only when you click them.</p>
+      </section>
+
+      <section id="your-choice">
+        <h2>Your choices</h2>
+        <ul>
+          <li><strong>Delete your data:</strong> open <code>%APPDATA%</code> and <code>%LOCALAPPDATA%</code>, and delete the <code>GlassDock</code> folder in each. Delete <code>Pictures\GlassDock</code> to remove your screenshots.</li>
+          <li><strong>Stay offline:</strong> do not use weather, lyrics, the AI assistant, calendar sync, or updates. The dock, widgets, shelf, tasks, timer, snip, and other tools still work.</li>
+          <li><strong>Turn off startup:</strong> right-click the notch and turn off <strong>Run on Startup</strong>.</li>
+          <li><strong>Do not add an AI key:</strong> the assistant stays off and sends nothing.</li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2>Questions</h2>
+        <p>GlassDock is an open-source project under the MIT License. You can ask a question or report a problem on <a href="https://github.com/rohansugate/glassdock" target="_blank" rel="noopener">GitHub</a>. See the <a href="how-to-use.html">How to Use page</a> for setup steps and fixes.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/rohansugate/glassdock/releases" target="_blank" rel="noopener">Download for Windows</a>
+          <a class="btn btn-ghost" href="how-to-use.html">How to use</a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="brand">
+        <img src="assets/icon.png" alt="" width="24" height="24" />
+        <span>GlassDock</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="how-to-use.html">How to use</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/rohansugate/glassdock/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/rohansugate/glassdock" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p>
+        A Mac-style dock and dynamic notch for Windows. Built with Rust.
+        MIT License.
+      </p>
+      <p class="muted">Not affiliated with Apple or Microsoft.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlassDock — A Mac-style dock and dynamic notch for Windows</title>
+  <meta name="description" content="GlassDock adds a polished dock, a dynamic notch, widgets, music controls with synced lyrics, a file shelf, and quick tools to your Windows 10 or 11 desktop. Local, free, and open source." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/icon.png" alt="GlassDock icon" width="32" height="32" />
+        <span>GlassDock</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#dock">Dock</a>
+        <a href="#notch">Notch</a>
+        <a href="#widgets">Widgets</a>
+        <a href="#features">Features</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="how-to-use.html">How to Use</a>
+        <a href="privacy.html">Privacy</a>
+        <a class="nav-cta" href="#download">Download</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Version 0.3.0 · Windows 10 &amp; 11 · Free and open source</p>
+        <h1>A Mac-style dock and dynamic notch, built for Windows.</h1>
+        <p class="lead">
+          GlassDock adds a polished dock, a live notch at the top of your screen, widgets, music
+          controls with synced lyrics, a file shelf, and quick tools. It runs fully on your PC.
+          No account. No telemetry.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/rohansugate/glassdock/releases" target="_blank" rel="noopener">Download for Windows</a>
+          <a class="btn btn-ghost" href="#features">See all features</a>
+        </div>
+        <ul class="hero-facts">
+          <li>One <code>.exe</code> file, no installer</li>
+          <li>Written in native Rust</li>
+          <li>About 1.1 MB</li>
+          <li>MIT License</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="desktop-window">
+          <div class="desktop-bar"><span></span><span></span><span></span></div>
+          <div class="notch-pill">
+            <span class="notch-dot"></span>
+            <span class="notch-wave"><i></i><i></i><i></i><i></i></span>
+            <span class="notch-text">Now playing · Glass Waves</span>
+          </div>
+          <div class="desktop-widgets">
+            <div class="mini-w widget-clock"><strong id="heroClock">10:24</strong><small>Friday</small></div>
+            <div class="mini-w widget-battery"><small>Battery</small><strong>86%</strong><div class="bar"><i style="width:86%"></i></div></div>
+            <div class="mini-w widget-weather"><small>Weather</small><strong>18°</strong><span>Clear sky</span></div>
+          </div>
+          <div class="desktop-dock">
+            <span style="--tile:#4f8cff">A</span>
+            <span style="--tile:#ff6b5e">M</span>
+            <span style="--tile:#34c759">C</span>
+            <span style="--tile:#ffb020">F</span>
+            <span style="--tile:#a855f7">P</span>
+            <span style="--tile:#22d3ee">T</span>
+            <span style="--tile:#f472b6">N</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCK -->
+    <section class="section" id="dock">
+      <div class="section-head">
+        <p class="eyebrow">The Dock</p>
+        <h2>Your apps, the way you want them.</h2>
+        <p class="section-lead">
+          Pick a style, choose an edge, and let the dock follow you. Try the controls below to change
+          the preview.
+        </p>
+      </div>
+
+      <div class="dock-demo">
+        <div class="demo-stage" id="demoStage" data-style="liquid" data-position="bottom">
+          <div class="stage-wallpaper">
+            <div class="stage-notch">10:24 <span class="stage-notch-dot"></span></div>
+            <div class="stage-dock" id="stageDock">
+              <div class="stage-widget-strip" id="stripLeft">
+                <div class="strip-pill">CPU <b>34%</b></div>
+                <div class="strip-pill">18°</div>
+              </div>
+              <div class="stage-apps">
+                <span class="tile" style="--tile:#4f8cff">A</span>
+                <span class="tile" style="--tile:#ff6b5e">M</span>
+                <span class="tile running" style="--tile:#34c759">C</span>
+                <span class="tile" style="--tile:#ffb020">F</span>
+                <span class="tile" style="--tile:#a855f7">P</span>
+                <span class="tile running" style="--tile:#22d3ee">T</span>
+              </div>
+              <div class="stage-widget-strip" id="stripRight">
+                <div class="strip-pill">86%</div>
+                <div class="strip-pill">Fri</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-controls">
+          <div class="control-group">
+            <h3>Style</h3>
+            <div class="chips" id="styleChips">
+              <button class="chip active" data-value="liquid">Liquid Glass</button>
+              <button class="chip" data-value="black">Black</button>
+              <button class="chip" data-value="midnight">Midnight Glass</button>
+              <button class="chip" data-value="porcelain">Porcelain White</button>
+              <button class="chip" data-value="ios">iOS Glass</button>
+              <button class="chip" data-value="ember">Ember</button>
+              <button class="chip" data-value="ocean">Ocean</button>
+              <button class="chip" data-value="none">No Background</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <h3>Position</h3>
+            <div class="chips" id="positionChips">
+              <button class="chip active" data-value="bottom">Bottom</button>
+              <button class="chip" data-value="left">Left</button>
+              <button class="chip" data-value="right">Right</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <h3>Profile</h3>
+            <div class="chips" id="profileChips">
+              <button class="chip active" data-value="standard">Standard</button>
+              <button class="chip" data-value="creator">Creator</button>
+              <button class="chip" data-value="gaming">Gaming HUD</button>
+              <button class="chip" data-value="developer">Developer &amp; Focus</button>
+              <button class="chip" data-value="zen">Minimal Zen</button>
+            </div>
+          </div>
+          <p class="demo-note" id="demoNote">Liquid Glass · Bottom · Standard profile</p>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <article class="card">
+          <h3>Three edges</h3>
+          <p>Place the dock on the bottom, left, or right edge of any monitor. Each monitor gets its own scaling.</p>
+        </article>
+        <article class="card">
+          <h3>Hover magnification</h3>
+          <p>Icons grow smoothly under the cursor, with a soft wave around them.</p>
+        </article>
+        <article class="card">
+          <h3>Drag to arrange</h3>
+          <p>Drag icons to new spots. Drag shortcuts from the desktop or Start menu onto the dock to pin them.</p>
+        </article>
+        <article class="card">
+          <h3>Running dots and launch bounce</h3>
+          <p>A dot marks each open app. Icons bounce when you launch them.</p>
+        </article>
+        <article class="card">
+          <h3>Window switcher</h3>
+          <p>Hover over an app with open windows to see a card. Switch or close windows from it.</p>
+        </article>
+        <article class="card">
+          <h3>Only Apps pill</h3>
+          <p>Collapse the whole dock into one floating Apps button. Click it to open Start.</p>
+        </article>
+        <article class="card">
+          <h3>Taskbar control</h3>
+          <p>Hide the Windows taskbar while the dock shows. Turn this off at any time in the menu.</p>
+        </article>
+        <article class="card">
+          <h3>Smart auto-hide</h3>
+          <p>The dock hides when you do not need it and comes back when you move to the edge.</p>
+        </article>
+        <article class="card">
+          <h3>Right-click menu</h3>
+          <p>Change style, position, profile, widgets, taskbar, magnification, auto-hide, screenshots, tray, Only Apps, pins, or quit.</p>
+        </article>
+      </div>
+
+      <div class="profiles">
+        <h3>Five one-click profiles</h3>
+        <div class="profile-row">
+          <div><b>Standard</b><span>Liquid Glass, bottom, magnification on.</span></div>
+          <div><b>Creator</b><span>Porcelain White, bottom, larger icons.</span></div>
+          <div><b>Gaming HUD</b><span>Black, bottom, magnification off, compact icons.</span></div>
+          <div><b>Developer &amp; Focus</b><span>Midnight Glass on the left edge, always visible.</span></div>
+          <div><b>Minimal Zen</b><span>iOS Glass on the right edge, Only Apps pill, auto-hide.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTCH -->
+    <section class="section section-alt" id="notch">
+      <div class="section-head">
+        <p class="eyebrow">The Dynamic Notch</p>
+        <h2>A small pill at the top. A full hub when you need it.</h2>
+        <p class="section-lead">
+          The notch rests at the top of the screen as a thin pill. Hover it and it opens into
+          music, weather, calendar, tasks, tools, and more. Click a tab below.
+        </p>
+      </div>
+
+      <div class="notch-demo">
+        <div class="notch-tabs" id="notchTabs" role="tablist">
+          <button class="notch-tab active" data-tab="music" role="tab">Music</button>
+          <button class="notch-tab" data-tab="lyrics" role="tab">Lyrics</button>
+          <button class="notch-tab" data-tab="weather" role="tab">Weather</button>
+          <button class="notch-tab" data-tab="shelf" role="tab">Shelf</button>
+          <button class="notch-tab" data-tab="calendar" role="tab">Calendar</button>
+          <button class="notch-tab" data-tab="todo" role="tab">To-Do</button>
+          <button class="notch-tab" data-tab="timer" role="tab">Timer</button>
+          <button class="notch-tab" data-tab="tools" role="tab">Tools</button>
+          <button class="notch-tab" data-tab="assistant" role="tab">Assistant</button>
+        </div>
+
+        <div class="notch-screen">
+          <div class="notch-panel active" data-panel="music">
+            <div class="panel-head"><span class="badge">Music</span><span class="muted">Playing from any app</span></div>
+            <div class="music-row">
+              <div class="album"></div>
+              <div class="music-info">
+                <strong>Glass Waves</strong>
+                <span>Night Drive</span>
+                <div class="progress"><i></i></div>
+                <div class="time-row"><span>1:12</span><span>3:45</span></div>
+              </div>
+              <div class="controls" aria-hidden="true">
+                <span>⏮</span><span class="play">⏸</span><span>⏭</span>
+              </div>
+            </div>
+            <p class="panel-note">Works with any app shown in the Windows volume flyout. Scrub and seek with the bar.</p>
+          </div>
+
+          <div class="notch-panel" data-panel="lyrics">
+            <div class="panel-head"><span class="badge">Synced lyrics</span><span class="muted">LRCLIB</span></div>
+            <div class="lyrics">
+              <p class="dim">City lights on the water</p>
+              <p class="now">Hold the moment still</p>
+              <p class="dim">Every window turning gold</p>
+              <p class="dim">Glass waves on the hill</p>
+            </div>
+            <p class="panel-note">Lyrics scroll in time with the song. Romanization helps for other languages.</p>
+          </div>
+
+          <div class="notch-panel" data-panel="weather">
+            <div class="panel-head"><span class="badge">Weather</span><span class="muted">Pinned city or Windows location</span></div>
+            <div class="weather-row">
+              <div class="big-temp">18°</div>
+              <div><strong>Clear sky</strong><span class="muted">Feels like 17° · Wind 8 km/h</span></div>
+            </div>
+            <div class="week">
+              <div><span>Mon</span><b>19°</b></div><div><span>Tue</span><b>20°</b></div>
+              <div><span>Wed</span><b>17°</b></div><div><span>Thu</span><b>16°</b></div>
+              <div><span>Fri</span><b>18°</b></div>
+            </div>
+            <p class="panel-note">Pin a city or let Windows tell GlassDock where you are. Data comes over HTTPS.</p>
+          </div>
+
+          <div class="notch-panel" data-panel="shelf">
+            <div class="panel-head"><span class="badge">Shelf</span><span class="muted">Drag in, drag out</span></div>
+            <div class="shelf-row">
+              <div class="shelf-item">report.pdf</div>
+              <div class="shelf-item">shot.png</div>
+              <div class="shelf-item">notes.txt</div>
+              <div class="shelf-item">https://…</div>
+            </div>
+            <p class="panel-note">Drop files, images, and text on the notch to hold them. Drag them out to apps and folders later.</p>
+          </div>
+
+          <div class="notch-panel" data-panel="calendar">
+            <div class="panel-head"><span class="badge">Calendar</span><span class="muted">Today at a glance</span></div>
+            <div class="cal-grid">
+              <span class="dim">M</span><span class="dim">T</span><span class="dim">W</span><span class="dim">T</span><span class="dim">F</span><span class="dim">S</span><span class="dim">S</span>
+              <span>21</span><span>22</span><span>23</span><span>24</span><span class="today">25</span><span>26</span><span>27</span>
+            </div>
+            <p class="panel-note">See the date and your events from one place.</p>
+          </div>
+
+          <div class="notch-panel" data-panel="todo">
+            <div class="panel-head"><span class="badge">To-Do</span><span class="muted">Small list, stays local</span></div>
+            <ul class="todo-list">
+              <li class="done">Try GlassDock</li>
+              <li class="done">Pick a dock style</li>
+              <li>Add two widgets</li>
+              <li>Hide the Windows taskbar</li>
+            </ul>
+            <p class="panel-note">Tick items off in the notch. Your list is saved on your PC.</p>
+          </div>
+
+          <div class="notch-panel" data-panel="timer">
+            <div class="panel-head"><span class="badge">Timer</span><span class="muted">Focus and stopwatch</span></div>
+            <div class="timer-row">
+              <div class="timer-ring"><span>25:00</span></div>
+              <div><strong>Pomodoro</strong><span class="muted">Work 25 min · Break 5 min</span></div>
+            </div>
+            <p class="panel-note">Start a focus timer or a stopwatch. A banner tells you when time is up.</p>
+          </div>
+
+          <div class="notch-panel" data-panel="tools">
+            <div class="panel-head"><span class="badge">Quick tools</span><span class="muted">One click each</span></div>
+            <div class="tool-row">
+              <div class="tool"><span>✂</span>Snip</div>
+              <div class="tool"><span>◉</span>Color picker</div>
+              <div class="tool"><span>🎙</span>Mic mute</div>
+              <div class="tool"><span>◐</span>Brightness</div>
+            </div>
+            <p class="panel-note">Take a screen snip, pick a color from the screen, and mute your mic.</p>
+          </div>
+
+          <div class="notch-panel" data-panel="assistant">
+            <div class="panel-head"><span class="badge">AI assistant</span><span class="muted">Optional, needs your own key</span></div>
+            <div class="chat">
+              <div class="bubble user">Make a short checklist for my trip.</div>
+              <div class="bubble bot">1. Passport and tickets 2. Chargers 3. Weather check…</div>
+            </div>
+            <p class="panel-note">Use your own Groq API key. The feature stays off until you add a key.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-grid feature-grid-4">
+        <article class="card">
+          <h3>Top notch or floating pill</h3>
+          <p>Dock the notch to the top edge, or float it as a pill just below the edge.</p>
+        </article>
+        <article class="card">
+          <h3>Hover to expand</h3>
+          <p>The notch opens when the cursor comes near and folds back when you leave.</p>
+        </article>
+        <article class="card">
+          <h3>Dark and light glass</h3>
+          <p>Use obsidian dark glass or frosted light glass. Glass blur blends with the desktop behind it.</p>
+        </article>
+        <article class="card">
+          <h3>Clear at any scale</h3>
+          <p>Sharp on high-DPI screens and on setups with more than one monitor.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- WIDGETS -->
+    <section class="section" id="widgets">
+      <div class="section-head">
+        <p class="eyebrow">Dock Widgets</p>
+        <h2>Twelve widgets, two strips, zero clutter.</h2>
+        <p class="section-lead">
+          Turn on widgets for the left or right side of the dock. Hover a widget for a tooltip.
+          Click it to open a small info card.
+        </p>
+      </div>
+      <div class="widget-grid">
+        <div class="widget"><span class="w-icon">◷</span><b>Clock</b><span>Time at a glance</span></div>
+        <div class="widget"><span class="w-icon">▮</span><b>Battery</b><span>Charge level and state</span></div>
+        <div class="widget"><span class="w-icon">▤</span><b>Storage</b><span>Disk space in use</span></div>
+        <div class="widget"><span class="w-icon">≋</span><b>Network</b><span>Connection and link speed</span></div>
+        <div class="widget"><span class="w-icon">⇅</span><b>Net Speed</b><span>Live upload and download</span></div>
+        <div class="widget"><span class="w-icon">◔</span><b>Performance</b><span>CPU and memory load</span></div>
+        <div class="widget"><span class="w-icon">♪</span><b>Volume</b><span>Output level at a glance</span></div>
+        <div class="widget"><span class="w-icon">A</span><b>Input Language</b><span>Current keyboard layout</span></div>
+        <div class="widget"><span class="w-icon">☁</span><b>Weather</b><span>Temperature and conditions</span></div>
+        <div class="widget"><span class="w-icon">▦</span><b>Week Strip</b><span>Week number and days</span></div>
+        <div class="widget"><span class="w-icon">⊕</span><b>World Time</b><span>Clocks for other cities</span></div>
+        <div class="widget"><span class="w-icon">◎</span><b>Focus Timer</b><span>Timer and focus mode</span></div>
+      </div>
+      <p class="center-note">Widgets refresh every second. You pick which strip each widget sits on in the dock menu.</p>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section section-alt" id="features">
+      <div class="section-head">
+        <p class="eyebrow">More Features</p>
+        <h2>Small tools that make the desktop feel done.</h2>
+      </div>
+
+      <div class="feature-grid">
+        <article class="card card-accent">
+          <h3>System tray island</h3>
+          <p>A separate glass island at the bottom right holds hidden tray icons, network, volume, battery, the clock, and notifications. It can show 12-hour or 24-hour time.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>Music from any app</h3>
+          <p>Control any app that shows up in the Windows volume flyout. Seek and scrub, and follow live synced lyrics from LRCLIB with romanization.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>Live alert cards</h3>
+          <p>The notch shows live cards for volume, brightness, charging, headphones, Caps Lock, and app banners. Privacy dots show when the mic or camera is on.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>File shelf</h3>
+          <p>Drag files, images, and text to the notch. They stay there until you drag them out to a folder or app.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>Screen snip and color picker</h3>
+          <p>Capture part of the screen or pick a color from any pixel. GlassDock shows a small confirmation card when it is done.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>Hardware overlays</h3>
+          <p>On-screen cards for volume and brightness, a battery ring, and mic and camera indicators.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>Run on startup</h3>
+          <p>Start GlassDock with Windows from the notch menu. Exit it the same way.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>Update check</h3>
+          <p>GlassDock can check for a newer version and apply it when you say yes.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>Fast and light</h3>
+          <p>The engine is written in Rust, uses GPU blur with a fallback, and runs smoothly from 60 to 240 Hz. The app is about 1.1 MB.</p>
+        </article>
+      </div>
+
+      <div class="local-banner">
+        <div>
+          <h3>Your data stays on your PC.</h3>
+          <p>No account. No cloud sync. No telemetry. Settings live in <code>%APPDATA%\GlassDock</code>, and screenshots go to <code>Pictures\GlassDock</code>.</p>
+        </div>
+        <img src="assets/icon.png" alt="" width="96" height="96" />
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="section" id="roadmap">
+      <div class="section-head">
+        <p class="eyebrow">Roadmap</p>
+        <h2>What comes next.</h2>
+        <p class="section-lead">Version 0.3.0 is out now. These features are planned for later releases.</p>
+      </div>
+      <div class="roadmap-grid">
+        <div class="roadmap-item"><b>Widgets Wave 2 and 3</b><span>Finance, social, AI, and app shortcut widgets, plus full flyout panels.</span></div>
+        <div class="roadmap-item"><b>Notch 2.0 tools</b><span>Clipboard history, OCR text, screen record, Wi-Fi QR code, notes, calculator, and prayer times.</span></div>
+        <div class="roadmap-item"><b>Launchpad</b><span>A full-screen app grid with search and category tabs.</span></div>
+        <div class="roadmap-item"><b>Desktop suite</b><span>Finder, Quick Look preview, Spotlight search, and an uninstaller.</span></div>
+        <div class="roadmap-item"><b>Themes and wallpapers</b><span>More glass themes, a wallpaper gallery, and a clean desktop toggle.</span></div>
+        <div class="roadmap-item"><b>More settings</b><span>Transparency slider, icon and magnification sizes, and shortcuts.</span></div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section section-alt" id="download">
+      <div class="download-card">
+        <div class="download-copy">
+          <p class="eyebrow">Download</p>
+          <h2>Try GlassDock on Windows.</h2>
+          <p>
+            Download one file and double-click it. There is no installer and nothing else to set up.
+            GlassDock needs Windows 10 or 11.
+          </p>
+          <ol class="steps">
+            <li>Open the GitHub Releases page.</li>
+            <li>Download <code>GlassDock-v0.3.0.exe</code>.</li>
+            <li>Double-click the file. If Windows warns you, click <b>More info</b>, then <b>Run anyway</b>.</li>
+          </ol>
+          <p class="small-note">
+            GlassDock is not code-signed yet, so Windows may warn you on the first run. Only download
+            it from this project's Releases page.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/rohansugate/glassdock/releases" target="_blank" rel="noopener">Open Releases</a>
+            <a class="btn btn-ghost" href="https://github.com/rohansugate/glassdock" target="_blank" rel="noopener">View source on GitHub</a>
+          </div>
+        </div>
+        <div class="download-side">
+          <img src="assets/icon.png" alt="GlassDock icon" width="120" height="120" />
+          <h3>GlassDock v0.3.0</h3>
+          <p>Windows 10 / 11 · 64-bit</p>
+          <p>MIT License · Free</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="brand">
+        <img src="assets/icon.png" alt="" width="24" height="24" />
+        <span>GlassDock</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="how-to-use.html">How to use</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/rohansugate/glassdock/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/rohansugate/glassdock" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p>
+        A Mac-style dock and dynamic notch for Windows. Built with Rust.
+        MIT License.
+      </p>
+      <p class="muted">Not affiliated with Apple or Microsoft.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

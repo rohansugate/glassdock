@@ -1,0 +1,15 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+
+# Local-only folders
+reference/
+.freebuff/
+.cloud-attachments/
+
+# Build output
+app/target/
+target/
+dist/
+*.exe
+*.zip

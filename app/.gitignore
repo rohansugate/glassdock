@@ -1,0 +1,35 @@
+# Build output
+/target
+*.zip
+*.exe
+
+# User personal data & credentials (calendar, notes, tokens, themes)
+calendar_sync.txt
+calendar.json
+todo.json
+tasks.json
+weather_cache.txt
+weather_location.txt
+music_player.txt
+*cache*
+glass_theme.txt
+island_shape.txt
+groq_key.txt
+*groq*
+*.ics
+*.env
+*.key
+*.pem
+*.token
+credentials.json
+token.json
+
+# Temporary files & logs
+*.log
+*.tmp
+*.bak
+*.bmp
+run_log*.txt
+dist/
+GEMINI.md
+
